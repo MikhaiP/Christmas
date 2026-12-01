@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You've Been Grinched! | 15% Off… Not Quite</title>
+  <meta name="description" content="That 15% off grocery deal? You've been Grinched. A friendly holiday reminder to check links before you click." />
+  <meta property="og:title" content="You've Been Grinched!" />
+  <meta property="og:description" content="That 15% off deal was too good to be true. Learn how to spot fake holiday offers." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       EDIT THESE to match your store
+       ========================================================= */
+    :root {
+      --grinch: #6fbf2a;
+      --grinch-dark: #3d7a12;
+      --grinch-deep: #12260a;
+      --night: #0b1a10;
+      --santa-red: #d62828;
+      --cream: #fff8e7;
+      --gold: #f4c542;
+      --text: #f3f7ee;
+      --muted: #b9c9ae;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(111,191,42,.35), transparent 60%),
+        radial-gradient(ellipse at 10% 110%, rgba(214,40,40,.18), transparent 55%),
+        var(--night);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ---------- Snow ---------- */
+    #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    /* ---------- Header ---------- */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .store { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: .9rem; color: var(--muted); }
+    .store span { color: var(--grinch); }
+    .badge {
+      background: var(--santa-red); color: #fff; font-weight: 800; font-size: .78rem;
+      padding: 6px 14px; border-radius: 999px; letter-spacing: .06em; text-transform: uppercase;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.12);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+    .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: .95; color: var(--grinch);
+      text-shadow: 0 4px 0 var(--grinch-dark), 0 10px 30px rgba(111,191,42,.35);
+      margin: 10px 0 18px;
+    }
+    h1 em { font-style: normal; color: var(--santa-red); text-shadow: 0 4px 0 #7a1010; }
+    .lead { font-size: 1.15rem; color: var(--text); max-width: 34ch; }
+    .lead strong { color: var(--gold); }
+
+    .deal {
+      margin-top: 22px; display: inline-flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,.06); border: 2px dashed rgba(255,255,255,.25);
+      padding: 12px 18px; border-radius: 14px;
+    }
+    .deal .pct { white-space: nowrap; font-size: 2.2rem; font-weight: 800; position: relative; color: var(--cream); }
+    .deal .pct::after {
+      content: ""; position: absolute; left: -6px; right: -6px; top: 52%;
+      height: 5px; background: var(--santa-red); transform: rotate(-12deg); border-radius: 4px;
+    }
+    .deal small { color: var(--muted); font-weight: 600; }
+
+    /* ---------- Grinchy character (original SVG) ---------- */
+    .critter { position: relative; display: grid; place-items: center; }
+    .critter svg { width: min(380px, 90%); height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); animation: bob 3.2s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .eye-pupil { animation: shifty 4s ease-in-out infinite; }
+    @keyframes shifty { 0%,40%,100% { transform: translateX(0); } 50%,80% { transform: translateX(5px); } }
+
+    /* ---------- Sections ---------- */
+    section { margin-top: 64px; }
+    h2 { font-family: 'Mountains of Christmas', cursive; font-size: clamp(2rem, 5vw, 2.8rem); color: var(--cream); margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 26px; max-width: 60ch; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card {
+      background: linear-gradient(160deg, rgba(111,191,42,.14), rgba(255,255,255,.03));
+      border: 1px solid rgba(111,191,42,.3); border-radius: var(--radius); padding: 22px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--grinch); }
+    .card .num {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--santa-red); color: #fff; font-weight: 800; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--cream); }
+    .card p { color: var(--muted); font-size: .97rem; }
+
+    /* ---------- Real deal / CTA ---------- */
+    .real {
+      background: var(--cream); color: var(--grinch-deep); border-radius: calc(var(--radius) + 6px);
+      padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .real::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 14px;
+      background: repeating-linear-gradient(45deg, var(--santa-red) 0 18px, #fff 18px 36px);
+    }
+    .real h2 { color: var(--grinch-dark); margin-top: 6px; }
+    .real p { color: #36482c; max-width: 52ch; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 800; color: #fff;
+      background: var(--santa-red); padding: 16px 26px; border-radius: 999px;
+      box-shadow: 0 6px 0 #8f1414; transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #8f1414; }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* ---------- Counter ---------- */
+    .counter { text-align: center; margin-top: 56px; color: var(--muted); }
+    .counter b { color: var(--grinch); font-size: 1.6rem; display: block; }
+
+    footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 48px; }
+    footer a { color: var(--grinch); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .lead { margin: 0 auto; }
+      .critter { order: -1; }
+      .critter svg { width: min(240px, 70%); }
+      .real { grid-template-columns: 1fr; text-align: center; padding: 30px 22px; }
+      .real p { margin: 0 auto; }
+      .deal { text-align: left; }
+      .deal .pct { font-size: 1.7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .critter svg, .eye-pupil { animation: none; }
+      #snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="topbar">
+      <div class="store">🎄 <span id="storeName">Food Hall</span> · Holiday Notice</div>
+      <div class="badge">Gotcha!</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <p class="eyebrow">About that 15% off coupon…</p>
+        <h1>You've Been <em>Grinched!</em></h1>
+        <p class="lead">There's no secret discount hiding here. That flyer was a friendly test, and you clicked. <strong>Luckily, this time it was us</strong> and not a scammer.</p>
+        <div class="deal" aria-label="15 percent off, crossed out">
+          <span class="pct">15% OFF</span>
+          <small>your total grocery bill?<br />Not today, Whoville.</small>
+        </div>
+      </div>
+
+      <div class="critter" aria-hidden="true">
+        <!-- Original green grumpy holiday critter -->
+        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Santa hat -->
+          <path d="M70 110 C90 40 170 10 230 40 C250 55 262 85 258 120 Z" fill="#d62828"/>
+          <path d="M230 40 C265 30 285 60 280 95" stroke="#d62828" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <circle cx="280" cy="100" r="18" fill="#fff"/>
+          <rect x="55" y="100" width="215" height="32" rx="16" fill="#fff"/>
+          <!-- Head -->
+          <path d="M70 130 C55 190 70 270 150 290 C230 270 250 190 235 130 Z" fill="#6fbf2a"/>
+          <!-- Fur tufts -->
+          <path d="M70 160 l-18 6 l14 10 l-16 10 l18 4 M235 160 l18 6 l-14 10 l16 10 l-18 4" stroke="#3d7a12" stroke-width="5" fill="none" stroke-linejoin="round"/>
+          <!-- Brows -->
+          <path d="M95 160 L140 175" stroke="#12260a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M210 160 L165 175" stroke="#12260a" stroke-width="9" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <ellipse cx="120" cy="192" rx="20" ry="13" fill="#f4e04d"/>
+          <ellipse cx="185" cy="192" rx="20" ry="13" fill="#f4e04d"/>
+          <g class="eye-pupil">
+            <circle cx="122" cy="193" r="7" fill="#c0392b"/>
+            <circle cx="187" cy="193" r="7" fill="#c0392b"/>
+          </g>
+          <!-- Nose -->
+          <path d="M146 205 q6 14 12 0" stroke="#3d7a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Sly grin -->
+          <path d="M90 225 C120 265 190 265 220 215 C200 240 120 250 90 225 Z" fill="#12260a"/>
+          <path d="M108 236 L116 244 M130 244 L134 252 M160 248 L160 256 M186 240 L182 249" stroke="#f3f7ee" stroke-width="4" stroke-linecap="round"/>
+          <path d="M215 214 q12 -4 14 -14" stroke="#12260a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- HOW TO SPOT -->
+    <section aria-labelledby="spot">
+      <h2 id="spot">How to spot a Grinch deal</h2>
+      <p class="sub">Scammers love the holidays. Fake coupons and "too good to be true" offers are one of their favourite tricks. Here's how to protect your stocking.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="num">1</div>
+          <h3>Check the web address</h3>
+          <p>Look closely at the link before you tap. Mis-spellings, extra words, or odd endings are red flags.</p>
+        </article>
+        <article class="card">
+          <div class="num">2</div>
+          <h3>Too good to be true?</h3>
+          <p>Huge discounts on your entire bill, with no conditions, are rarely real. Ask at the counter first.</p>
+        </article>
+        <article class="card">
+          <div class="num">3</div>
+          <h3>Never share personal info</h3>
+          <p>Organizations will never ask for your bank card, PIN, or passwords to "unlock" a coupon.</p>
+        </article>
+        <article class="card">
+          <div class="num">4</div>
+          <h3>Use official channels</h3>
+          <p>Real promotions are posted in store and on official social media pages. If in doubt, check there.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- REAL DEAL CTA -->
+    <section>
+      <div class="real">
+        <div>
+          <h2>Your heart just skipped three beats</h2>
+          <p>Now that you know the signs, you're ready for a safe and merry season. Stop by the store to see our real holiday specials, and share this page so friends and family don't get Grinched either.</p>
+        </div>
+        <a class="btn" id="shareBtn" href="#">Share the warning 🎁</a>
+      </div>
+    </section>
+
+    <div class="counter">
+      <b>Merry Christmas, Who!</b>
+      Stay sharp, shop safe.
+    </div>
+
+    <footer>
+      <p>No data was collected when you opened this page. This is a holiday awareness message from the AATT Cybersecurity Team.</p>
+    </footer>
+  </main>
+
+  <script>
+    /* ===== EDIT: your store name ===== */
+    const STORE_NAME = "Food Hall";
+    document.getElementById("storeName").textContent = STORE_NAME;
+    document.getElementById("storeName2").textContent = STORE_NAME;
+
+    /* Share button */
+    document.getElementById("shareBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const data = { title: "You've Been Grinched!", text: "I almost fell for a fake 15% off coupon. Don't get Grinched this holiday!", url: location.href };
+      const btn = e.currentTarget;
+      if (navigator.share) { try { await navigator.share(data); } catch (_) {} }
+      else if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = "Link copied ✔"; } catch (_) {}
+      }
+    });
+
+    /* Snowfall */
+    const c = document.getElementById("snow"), ctx = c.getContext("2d");
+    let W, H, flakes = [];
+    function resize() {
+      W = c.width = innerWidth; H = c.height = innerHeight;
+      flakes = Array.from({ length: Math.min(140, Math.floor(W / 8)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + .8,
+        s: Math.random() * .8 + .3, d: Math.random() * Math.PI * 2
+      }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      for (const f of flakes) {
+        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .4;
+        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    addEventListener("resize", resize); resize(); tick();
+  </script>
+</body>
+</html>
